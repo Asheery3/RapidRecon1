@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>RapidRecon Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Courier New', monospace; background: #0d1117; color: #c9d1d9; }
+.header { background: linear-gradient(135deg, #161b22, #1f2937); border-bottom: 2px solid #00ff88; padding: 30px 40px; }
+.header h1 { font-size: 2rem; color: #00ff88; letter-spacing: 4px; }
+.header .sub { color: #8b949e; margin-top: 6px; font-size: 0.85rem; }
+.header .meta { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+.header .meta span { background: #21262d; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; color: #79c0ff; }
+.summary { padding: 30px 40px; display: flex; gap: 20px; flex-wrap: wrap; }
+.summary-card { flex: 1; min-width: 140px; background: #161b22; border-radius: 8px; padding: 20px; text-align: center; border: 1px solid #30363d; }
+.summary-card .num { font-size: 2.5rem; font-weight: bold; color: #00ff88; }
+.summary-card .label { font-size: 0.75rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+.badge-CRITICAL { background: #3d0000; color: #ff4444; border: 1px solid #ff4444; }
+.badge-HIGH     { background: #2d1b00; color: #ffa500; border: 1px solid #ffa500; }
+.badge-MEDIUM   { background: #001d3d; color: #4da6ff; border: 1px solid #4da6ff; }
+.badge-LOW      { background: #003d00; color: #00ff88; border: 1px solid #00ff88; }
+.badge-INFO     { background: #1a1a2e; color: #aaaaff; border: 1px solid #aaaaff; }
+.host-section { padding: 20px 40px; }
+.host-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 30px; overflow: hidden; }
+.host-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #0d1117; border-bottom: 1px solid #30363d; flex-wrap: wrap; gap: 10px; }
+.host-ip { font-size: 1.2rem; color: #79c0ff; font-weight: bold; }
+.host-meta { display: flex; gap: 12px; align-items: center; }
+.score-bar { display: flex; align-items: center; gap: 8px; }
+.bar-wrap { width: 120px; background: #21262d; border-radius: 4px; height: 8px; }
+.bar-fill { height: 8px; border-radius: 4px; }
+.bar-CRITICAL { background: #ff4444; }
+.bar-HIGH     { background: #ffa500; }
+.bar-MEDIUM   { background: #4da6ff; }
+.bar-LOW      { background: #00ff88; }
+.bar-INFO     { background: #aaaaff; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #21262d; color: #8b949e; font-size: 0.75rem; text-transform: uppercase; padding: 10px 14px; text-align: left; }
+td { padding: 10px 14px; border-bottom: 1px solid #21262d; font-size: 0.82rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1c2128; }
+.port-num { color: #f0883e; font-weight: bold; }
+.service-name { color: #79c0ff; }
+.version-str { color: #8b949e; font-size: 0.75rem; }
+.rec-text { color: #00ff88; font-size: 0.78rem; }
+.footer { text-align: center; padding: 24px; color: #484f58; font-size: 0.75rem; border-top: 1px solid #21262d; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>⚡ RAPIDRECON</h1>
+  <div class="sub">Network Security Scan Report · CET262 – Network Operation and Management</div>
+  <div class="meta">
+    <span>📅 {{ scan_time }}</span>
+    <span>🎯 Target: {{ target_network }}</span>
+    <span>🖥 Hosts: {{ hosts | length }}</span>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-card"><div class="num">{{ hosts | length }}</div><div class="label">Live Hosts</div></div>
+  <div class="summary-card"><div class="num">{{ total_open_ports }}</div><div class="label">Open Ports</div></div>
+  <div class="summary-card"><div class="num" style="color:#ff4444">{{ critical_count }}</div><div class="label">Critical</div></div>
+  <div class="summary-card"><div class="num" style="color:#ffa500">{{ high_count }}</div><div class="label">High</div></div>
+  <div class="summary-card"><div class="num" style="color:#4da6ff">{{ medium_count }}</div><div class="label">Medium</div></div>
+</div>
+<div class="host-section">
+  {% for host in hosts %}
+  <div class="host-card">
+    <div class="host-header">
+      <div>
+        <div class="host-ip">{{ host.ip }}</div>
+        {% if host.os %}<div style="font-size:0.75rem;color:#8b949e;margin-top:4px;">OS: {{ host.os }}</div>{% endif %}
+      </div>
+      <div class="host-meta">
+        <span class="badge badge-{{ host.overall_risk }}">{{ host.overall_risk }}</span>
+        <div class="score-bar">
+          <span>{{ host.risk_score }}/100</span>
+          <div class="bar-wrap"><div class="bar-fill bar-{{ host.overall_risk }}" style="width:{{ host.risk_score }}%"></div></div>
+        </div>
+      </div>
+    </div>
+    {% if host.findings %}
+    <table>
+      <thead><tr><th>Port</th><th>Service</th><th>Risk</th><th>Reason</th><th>Recommendation</th></tr></thead>
+      <tbody>
+        {% for f in host.findings %}
+        <tr>
+          <td><span class="port-num">{{ f.port }}/tcp</span></td>
+          <td><span class="service-name">{{ f.service }}</span><br><span class="version-str">{{ f.product }} {{ f.version }}</span></td>
+          <td><span class="badge badge-{{ f.risk_level }}">{{ f.risk_level }}</span></td>
+          <td>{{ f.reason }}</td>
+          <td><span class="rec-text">{{ f.recommendation }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div style="padding:20px;color:#8b949e;">No open ports found.</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+<div class="footer">Generated by RapidRecon v1.0 · CET262 Final Project · Spring 2026</div>
+</body>
+</html>

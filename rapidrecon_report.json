@@ -1,0 +1,309 @@
+{
+  "scan_time": "2026-05-10 11:05:22",
+  "target_network": "192.168.56.0/24",
+  "hosts": [
+    {
+      "ip": "192.168.56.1",
+      "findings": [
+        {
+          "port": 445,
+          "service": "microsoft-ds",
+          "product": "",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "SMB is the attack vector for WannaCry, EternalBlue",
+          "recommendation": "Block externally. Patch MS17-010. Disable SMBv1.",
+          "score": 40
+        },
+        {
+          "port": 139,
+          "service": "netbios-ssn",
+          "product": "Microsoft Windows netbios-ssn",
+          "version": "",
+          "risk_level": "HIGH",
+          "reason": "NetBIOS exposes network information",
+          "recommendation": "Disable NetBIOS if not needed. Block at firewall.",
+          "score": 20
+        },
+        {
+          "port": 3306,
+          "service": "mysql",
+          "product": "MySQL",
+          "version": "",
+          "risk_level": "HIGH",
+          "reason": "MySQL exposed to network",
+          "recommendation": "Bind to localhost only. Firewall the port.",
+          "score": 20
+        },
+        {
+          "port": 135,
+          "service": "msrpc",
+          "product": "Microsoft Windows RPC",
+          "version": "",
+          "risk_level": "INFO",
+          "reason": "Port 135 is open and listening",
+          "recommendation": "Investigate if this service is necessary.",
+          "score": 1
+        }
+      ],
+      "risk_score": 81,
+      "overall_risk": "CRITICAL",
+      "os": "Microsoft Windows 10 1703 or Windows 11 21H2 (100% accuracy)"
+    },
+    {
+      "ip": "192.168.56.100",
+      "findings": [],
+      "risk_score": 0,
+      "overall_risk": "INFO",
+      "os": "Unknown"
+    },
+    {
+      "ip": "192.168.56.102",
+      "findings": [
+        {
+          "port": 21,
+          "service": "ftp",
+          "product": "vsftpd",
+          "version": "2.3.4",
+          "risk_level": "CRITICAL",
+          "reason": "FTP transmits credentials in plaintext",
+          "recommendation": "Disable FTP. Use SFTP (port 22) instead.",
+          "score": 40
+        },
+        {
+          "port": 23,
+          "service": "telnet",
+          "product": "Linux telnetd",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "Telnet sends all data including passwords in plaintext",
+          "recommendation": "Immediately disable Telnet. Replace with SSH.",
+          "score": 40
+        },
+        {
+          "port": 445,
+          "service": "netbios-ssn",
+          "product": "Samba smbd",
+          "version": "3.X - 4.X",
+          "risk_level": "CRITICAL",
+          "reason": "SMB is the attack vector for WannaCry, EternalBlue",
+          "recommendation": "Block externally. Patch MS17-010. Disable SMBv1.",
+          "score": 40
+        },
+        {
+          "port": 512,
+          "service": "exec",
+          "product": "netkit-rsh rexecd",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "Rexec allows remote command execution without encryption",
+          "recommendation": "Disable rexec service immediately. Use SSH.",
+          "score": 40
+        },
+        {
+          "port": 513,
+          "service": "login",
+          "product": "OpenBSD or Solaris rlogind",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "Rlogin is unauthenticated remote login",
+          "recommendation": "Disable rlogin service immediately. Use SSH.",
+          "score": 40
+        },
+        {
+          "port": 514,
+          "service": "shell",
+          "product": "Netkit rshd",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "RSH executes commands without authentication",
+          "recommendation": "Disable rsh service immediately. Use SSH.",
+          "score": 40
+        },
+        {
+          "port": 1099,
+          "service": "java-rmi",
+          "product": "GNU Classpath grmiregistry",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "Java RMI registry can lead to Remote Code Execution",
+          "recommendation": "Restrict access. Use SSL for RMI.",
+          "score": 40
+        },
+        {
+          "port": 1524,
+          "service": "bindshell",
+          "product": "Metasploitable root shell",
+          "version": "",
+          "risk_level": "CRITICAL",
+          "reason": "Ingreslock is a known backdoor port",
+          "recommendation": "Service should not be running. Investigate for compromise.",
+          "score": 40
+        },
+        {
+          "port": 25,
+          "service": "smtp",
+          "product": "Postfix smtpd",
+          "version": "",
+          "risk_level": "HIGH",
+          "reason": "Open SMTP can be used for spam/relay abuse",
+          "recommendation": "Restrict relay, require authentication, use TLS.",
+          "score": 20
+        },
+        {
+          "port": 111,
+          "service": "rpcbind",
+          "product": "",
+          "version": "2",
+          "risk_level": "HIGH",
+          "reason": "RPCbind can expose sensitive RPC services",
+          "recommendation": "Block port 111 at firewall.",
+          "score": 20
+        },
+        {
+          "port": 139,
+          "service": "netbios-ssn",
+          "product": "Samba smbd",
+          "version": "3.X - 4.X",
+          "risk_level": "HIGH",
+          "reason": "NetBIOS exposes network information",
+          "recommendation": "Disable NetBIOS if not needed. Block at firewall.",
+          "score": 20
+        },
+        {
+          "port": 2049,
+          "service": "nfs",
+          "product": "",
+          "version": "2-4",
+          "risk_level": "HIGH",
+          "reason": "NFS shares can expose sensitive files",
+          "recommendation": "Restrict NFS exports. Block external access.",
+          "score": 20
+        },
+        {
+          "port": 3306,
+          "service": "mysql",
+          "product": "MySQL",
+          "version": "5.0.51a-3ubuntu5",
+          "risk_level": "HIGH",
+          "reason": "MySQL exposed to network",
+          "recommendation": "Bind to localhost only. Firewall the port.",
+          "score": 20
+        },
+        {
+          "port": 5432,
+          "service": "postgresql",
+          "product": "PostgreSQL DB",
+          "version": "8.3.0 - 8.3.7",
+          "risk_level": "HIGH",
+          "reason": "PostgreSQL exposed to network",
+          "recommendation": "Bind to localhost only.",
+          "score": 20
+        },
+        {
+          "port": 5900,
+          "service": "vnc",
+          "product": "VNC",
+          "version": "",
+          "risk_level": "HIGH",
+          "reason": "VNC often uses weak/no authentication",
+          "recommendation": "Use VPN + VNC. Set strong password.",
+          "score": 20
+        },
+        {
+          "port": 6000,
+          "service": "X11",
+          "product": "",
+          "version": "",
+          "risk_level": "HIGH",
+          "reason": "X11 display server can allow GUI hijacking",
+          "recommendation": "Disable X11 forwarding. Block port at firewall.",
+          "score": 20
+        },
+        {
+          "port": 8009,
+          "service": "ajp13",
+          "product": "Apache Jserv",
+          "version": "",
+          "risk_level": "HIGH",
+          "reason": "AJP connector vulnerable to Ghostcat CVE-2020-1938",
+          "recommendation": "Disable AJP or upgrade Tomcat.",
+          "score": 20
+        },
+        {
+          "port": 53,
+          "service": "domain",
+          "product": "ISC BIND",
+          "version": "9.4.2",
+          "risk_level": "MEDIUM",
+          "reason": "Open DNS can be abused for amplification attacks",
+          "recommendation": "Restrict to internal use only. Enable DNSSEC.",
+          "score": 10
+        },
+        {
+          "port": 80,
+          "service": "http",
+          "product": "Apache httpd",
+          "version": "2.2.8",
+          "risk_level": "MEDIUM",
+          "reason": "HTTP traffic is unencrypted",
+          "recommendation": "Redirect to HTTPS. Enable HSTS.",
+          "score": 10
+        },
+        {
+          "port": 22,
+          "service": "ssh",
+          "product": "OpenSSH",
+          "version": "4.7p1 Debian 8ubuntu1",
+          "risk_level": "LOW",
+          "reason": "SSH is generally secure but must be hardened",
+          "recommendation": "Disable root login, use key-based auth, change default port.",
+          "score": 5
+        },
+        {
+          "port": 2121,
+          "service": "ftp",
+          "product": "ProFTPD",
+          "version": "1.3.1",
+          "risk_level": "INFO",
+          "reason": "Port 2121 is open and listening",
+          "recommendation": "Investigate if this service is necessary.",
+          "score": 1
+        },
+        {
+          "port": 3632,
+          "service": "distccd",
+          "product": "distccd",
+          "version": "v1",
+          "risk_level": "INFO",
+          "reason": "Port 3632 is open and listening",
+          "recommendation": "Investigate if this service is necessary.",
+          "score": 1
+        },
+        {
+          "port": 6667,
+          "service": "irc",
+          "product": "UnrealIRCd",
+          "version": "",
+          "risk_level": "INFO",
+          "reason": "Port 6667 is open and listening",
+          "recommendation": "Investigate if this service is necessary.",
+          "score": 1
+        },
+        {
+          "port": 8180,
+          "service": "http",
+          "product": "Apache Tomcat/Coyote JSP engine",
+          "version": "1.1",
+          "risk_level": "INFO",
+          "reason": "Port 8180 is open and listening",
+          "recommendation": "Investigate if this service is necessary.",
+          "score": 1
+        }
+      ],
+      "risk_score": 100,
+      "overall_risk": "CRITICAL",
+      "os": "Linux 2.6.9 - 2.6.33 (100% accuracy)"
+    }
+  ]
+}

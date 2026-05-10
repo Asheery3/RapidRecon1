@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>RapidRecon Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Courier New', monospace; background: #0d1117; color: #c9d1d9; }
+.header { background: linear-gradient(135deg, #161b22, #1f2937); border-bottom: 2px solid #00ff88; padding: 30px 40px; }
+.header h1 { font-size: 2rem; color: #00ff88; letter-spacing: 4px; }
+.header .sub { color: #8b949e; margin-top: 6px; font-size: 0.85rem; }
+.header .meta { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+.header .meta span { background: #21262d; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; color: #79c0ff; }
+.summary { padding: 30px 40px; display: flex; gap: 20px; flex-wrap: wrap; }
+.summary-card { flex: 1; min-width: 140px; background: #161b22; border-radius: 8px; padding: 20px; text-align: center; border: 1px solid #30363d; }
+.summary-card .num { font-size: 2.5rem; font-weight: bold; color: #00ff88; }
+.summary-card .label { font-size: 0.75rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+.badge-CRITICAL { background: #3d0000; color: #ff4444; border: 1px solid #ff4444; }
+.badge-HIGH     { background: #2d1b00; color: #ffa500; border: 1px solid #ffa500; }
+.badge-MEDIUM   { background: #001d3d; color: #4da6ff; border: 1px solid #4da6ff; }
+.badge-LOW      { background: #003d00; color: #00ff88; border: 1px solid #00ff88; }
+.badge-INFO     { background: #1a1a2e; color: #aaaaff; border: 1px solid #aaaaff; }
+.host-section { padding: 20px 40px; }
+.host-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; margin-bottom: 30px; overflow: hidden; }
+.host-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #0d1117; border-bottom: 1px solid #30363d; flex-wrap: wrap; gap: 10px; }
+.host-ip { font-size: 1.2rem; color: #79c0ff; font-weight: bold; }
+.host-meta { display: flex; gap: 12px; align-items: center; }
+.score-bar { display: flex; align-items: center; gap: 8px; }
+.bar-wrap { width: 120px; background: #21262d; border-radius: 4px; height: 8px; }
+.bar-fill { height: 8px; border-radius: 4px; }
+.bar-CRITICAL { background: #ff4444; }
+.bar-HIGH     { background: #ffa500; }
+.bar-MEDIUM   { background: #4da6ff; }
+.bar-LOW      { background: #00ff88; }
+.bar-INFO     { background: #aaaaff; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #21262d; color: #8b949e; font-size: 0.75rem; text-transform: uppercase; padding: 10px 14px; text-align: left; }
+td { padding: 10px 14px; border-bottom: 1px solid #21262d; font-size: 0.82rem; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1c2128; }
+.port-num { color: #f0883e; font-weight: bold; }
+.service-name { color: #79c0ff; }
+.version-str { color: #8b949e; font-size: 0.75rem; }
+.rec-text { color: #00ff88; font-size: 0.78rem; }
+.footer { text-align: center; padding: 24px; color: #484f58; font-size: 0.75rem; border-top: 1px solid #21262d; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>⚡ RAPIDRECON</h1>
+  <div class="sub">Network Security Scan Report · CET262 – Network Operation and Management</div>
+  <div class="meta">
+    <span>📅 2026-05-10 11:05:22</span>
+    <span>🎯 Target: 192.168.56.0/24</span>
+    <span>🖥 Hosts: 3</span>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-card"><div class="num">3</div><div class="label">Live Hosts</div></div>
+  <div class="summary-card"><div class="num">28</div><div class="label">Open Ports</div></div>
+  <div class="summary-card"><div class="num" style="color:#ff4444">9</div><div class="label">Critical</div></div>
+  <div class="summary-card"><div class="num" style="color:#ffa500">11</div><div class="label">High</div></div>
+  <div class="summary-card"><div class="num" style="color:#4da6ff">2</div><div class="label">Medium</div></div>
+</div>
+<div class="host-section">
+  
+  <div class="host-card">
+    <div class="host-header">
+      <div>
+        <div class="host-ip">192.168.56.1</div>
+        <div style="font-size:0.75rem;color:#8b949e;margin-top:4px;">OS: Microsoft Windows 10 1703 or Windows 11 21H2 (100% accuracy)</div>
+      </div>
+      <div class="host-meta">
+        <span class="badge badge-CRITICAL">CRITICAL</span>
+        <div class="score-bar">
+          <span>81/100</span>
+          <div class="bar-wrap"><div class="bar-fill bar-CRITICAL" style="width:81%"></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <table>
+      <thead><tr><th>Port</th><th>Service</th><th>Risk</th><th>Reason</th><th>Recommendation</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><span class="port-num">445/tcp</span></td>
+          <td><span class="service-name">microsoft-ds</span><br><span class="version-str"> </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>SMB is the attack vector for WannaCry, EternalBlue</td>
+          <td><span class="rec-text">Block externally. Patch MS17-010. Disable SMBv1.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">139/tcp</span></td>
+          <td><span class="service-name">netbios-ssn</span><br><span class="version-str">Microsoft Windows netbios-ssn </span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>NetBIOS exposes network information</td>
+          <td><span class="rec-text">Disable NetBIOS if not needed. Block at firewall.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">3306/tcp</span></td>
+          <td><span class="service-name">mysql</span><br><span class="version-str">MySQL </span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>MySQL exposed to network</td>
+          <td><span class="rec-text">Bind to localhost only. Firewall the port.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">135/tcp</span></td>
+          <td><span class="service-name">msrpc</span><br><span class="version-str">Microsoft Windows RPC </span></td>
+          <td><span class="badge badge-INFO">INFO</span></td>
+          <td>Port 135 is open and listening</td>
+          <td><span class="rec-text">Investigate if this service is necessary.</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </div>
+  
+  <div class="host-card">
+    <div class="host-header">
+      <div>
+        <div class="host-ip">192.168.56.100</div>
+        <div style="font-size:0.75rem;color:#8b949e;margin-top:4px;">OS: Unknown</div>
+      </div>
+      <div class="host-meta">
+        <span class="badge badge-INFO">INFO</span>
+        <div class="score-bar">
+          <span>0/100</span>
+          <div class="bar-wrap"><div class="bar-fill bar-INFO" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="padding:20px;color:#8b949e;">No open ports found.</div>
+    
+  </div>
+  
+  <div class="host-card">
+    <div class="host-header">
+      <div>
+        <div class="host-ip">192.168.56.102</div>
+        <div style="font-size:0.75rem;color:#8b949e;margin-top:4px;">OS: Linux 2.6.9 - 2.6.33 (100% accuracy)</div>
+      </div>
+      <div class="host-meta">
+        <span class="badge badge-CRITICAL">CRITICAL</span>
+        <div class="score-bar">
+          <span>100/100</span>
+          <div class="bar-wrap"><div class="bar-fill bar-CRITICAL" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <table>
+      <thead><tr><th>Port</th><th>Service</th><th>Risk</th><th>Reason</th><th>Recommendation</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><span class="port-num">21/tcp</span></td>
+          <td><span class="service-name">ftp</span><br><span class="version-str">vsftpd 2.3.4</span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>FTP transmits credentials in plaintext</td>
+          <td><span class="rec-text">Disable FTP. Use SFTP (port 22) instead.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">23/tcp</span></td>
+          <td><span class="service-name">telnet</span><br><span class="version-str">Linux telnetd </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>Telnet sends all data including passwords in plaintext</td>
+          <td><span class="rec-text">Immediately disable Telnet. Replace with SSH.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">445/tcp</span></td>
+          <td><span class="service-name">netbios-ssn</span><br><span class="version-str">Samba smbd 3.X - 4.X</span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>SMB is the attack vector for WannaCry, EternalBlue</td>
+          <td><span class="rec-text">Block externally. Patch MS17-010. Disable SMBv1.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">512/tcp</span></td>
+          <td><span class="service-name">exec</span><br><span class="version-str">netkit-rsh rexecd </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>Rexec allows remote command execution without encryption</td>
+          <td><span class="rec-text">Disable rexec service immediately. Use SSH.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">513/tcp</span></td>
+          <td><span class="service-name">login</span><br><span class="version-str">OpenBSD or Solaris rlogind </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>Rlogin is unauthenticated remote login</td>
+          <td><span class="rec-text">Disable rlogin service immediately. Use SSH.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">514/tcp</span></td>
+          <td><span class="service-name">shell</span><br><span class="version-str">Netkit rshd </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>RSH executes commands without authentication</td>
+          <td><span class="rec-text">Disable rsh service immediately. Use SSH.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">1099/tcp</span></td>
+          <td><span class="service-name">java-rmi</span><br><span class="version-str">GNU Classpath grmiregistry </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>Java RMI registry can lead to Remote Code Execution</td>
+          <td><span class="rec-text">Restrict access. Use SSL for RMI.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">1524/tcp</span></td>
+          <td><span class="service-name">bindshell</span><br><span class="version-str">Metasploitable root shell </span></td>
+          <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+          <td>Ingreslock is a known backdoor port</td>
+          <td><span class="rec-text">Service should not be running. Investigate for compromise.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">25/tcp</span></td>
+          <td><span class="service-name">smtp</span><br><span class="version-str">Postfix smtpd </span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>Open SMTP can be used for spam/relay abuse</td>
+          <td><span class="rec-text">Restrict relay, require authentication, use TLS.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">111/tcp</span></td>
+          <td><span class="service-name">rpcbind</span><br><span class="version-str"> 2</span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>RPCbind can expose sensitive RPC services</td>
+          <td><span class="rec-text">Block port 111 at firewall.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">139/tcp</span></td>
+          <td><span class="service-name">netbios-ssn</span><br><span class="version-str">Samba smbd 3.X - 4.X</span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>NetBIOS exposes network information</td>
+          <td><span class="rec-text">Disable NetBIOS if not needed. Block at firewall.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">2049/tcp</span></td>
+          <td><span class="service-name">nfs</span><br><span class="version-str"> 2-4</span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>NFS shares can expose sensitive files</td>
+          <td><span class="rec-text">Restrict NFS exports. Block external access.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">3306/tcp</span></td>
+          <td><span class="service-name">mysql</span><br><span class="version-str">MySQL 5.0.51a-3ubuntu5</span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>MySQL exposed to network</td>
+          <td><span class="rec-text">Bind to localhost only. Firewall the port.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">5432/tcp</span></td>
+          <td><span class="service-name">postgresql</span><br><span class="version-str">PostgreSQL DB 8.3.0 - 8.3.7</span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>PostgreSQL exposed to network</td>
+          <td><span class="rec-text">Bind to localhost only.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">5900/tcp</span></td>
+          <td><span class="service-name">vnc</span><br><span class="version-str">VNC </span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>VNC often uses weak/no authentication</td>
+          <td><span class="rec-text">Use VPN + VNC. Set strong password.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">6000/tcp</span></td>
+          <td><span class="service-name">X11</span><br><span class="version-str"> </span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>X11 display server can allow GUI hijacking</td>
+          <td><span class="rec-text">Disable X11 forwarding. Block port at firewall.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">8009/tcp</span></td>
+          <td><span class="service-name">ajp13</span><br><span class="version-str">Apache Jserv </span></td>
+          <td><span class="badge badge-HIGH">HIGH</span></td>
+          <td>AJP connector vulnerable to Ghostcat CVE-2020-1938</td>
+          <td><span class="rec-text">Disable AJP or upgrade Tomcat.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">53/tcp</span></td>
+          <td><span class="service-name">domain</span><br><span class="version-str">ISC BIND 9.4.2</span></td>
+          <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+          <td>Open DNS can be abused for amplification attacks</td>
+          <td><span class="rec-text">Restrict to internal use only. Enable DNSSEC.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">80/tcp</span></td>
+          <td><span class="service-name">http</span><br><span class="version-str">Apache httpd 2.2.8</span></td>
+          <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+          <td>HTTP traffic is unencrypted</td>
+          <td><span class="rec-text">Redirect to HTTPS. Enable HSTS.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">22/tcp</span></td>
+          <td><span class="service-name">ssh</span><br><span class="version-str">OpenSSH 4.7p1 Debian 8ubuntu1</span></td>
+          <td><span class="badge badge-LOW">LOW</span></td>
+          <td>SSH is generally secure but must be hardened</td>
+          <td><span class="rec-text">Disable root login, use key-based auth, change default port.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">2121/tcp</span></td>
+          <td><span class="service-name">ftp</span><br><span class="version-str">ProFTPD 1.3.1</span></td>
+          <td><span class="badge badge-INFO">INFO</span></td>
+          <td>Port 2121 is open and listening</td>
+          <td><span class="rec-text">Investigate if this service is necessary.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">3632/tcp</span></td>
+          <td><span class="service-name">distccd</span><br><span class="version-str">distccd v1</span></td>
+          <td><span class="badge badge-INFO">INFO</span></td>
+          <td>Port 3632 is open and listening</td>
+          <td><span class="rec-text">Investigate if this service is necessary.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">6667/tcp</span></td>
+          <td><span class="service-name">irc</span><br><span class="version-str">UnrealIRCd </span></td>
+          <td><span class="badge badge-INFO">INFO</span></td>
+          <td>Port 6667 is open and listening</td>
+          <td><span class="rec-text">Investigate if this service is necessary.</span></td>
+        </tr>
+        
+        <tr>
+          <td><span class="port-num">8180/tcp</span></td>
+          <td><span class="service-name">http</span><br><span class="version-str">Apache Tomcat/Coyote JSP engine 1.1</span></td>
+          <td><span class="badge badge-INFO">INFO</span></td>
+          <td>Port 8180 is open and listening</td>
+          <td><span class="rec-text">Investigate if this service is necessary.</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </div>
+  
+</div>
+<div class="footer">Generated by RapidRecon v1.0 · CET262 Final Project · Spring 2026</div>
+</body>
+</html>
